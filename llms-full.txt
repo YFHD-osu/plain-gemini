@@ -1,0 +1,63 @@
+# Plain Gemini — Full Reference
+
+> Userscript (`v3.1.0`) for `https://gemini.google.com/*` that removes idle GPU/CPU animations, frosted-glass blur layers, WAAPI sidebar reflows, and Clearcut telemetry overhead while preserving all interactive Gemini features.
+
+## Overview
+
+- **Target**: `https://gemini.google.com/*` (`@run-at document-start`, `@grant none`, `@noframes`)
+- **Version**: `3.1.0`
+- **License**: Apache License 2.0 (`LICENSE`)
+- **Repository**: `https://github.com/YFHD-osu/plain-gemini`
+- **Primary Script**: `plain-gemini.user.js`
+
+## Features
+
+1. **Global CSS Animation & Transition Removal (`CSS_RULES` section 1)**
+   - Sets `animation: none`, `transition: none`, `scroll-behavior: auto`, `will-change: auto`, `backdrop-filter: none`, `-webkit-backdrop-filter: none`, and `mix-blend-mode: normal` globally.
+   - Preserves `0.001ms` `animation-duration` and `transition-duration` (`0s` delay, `animation-iteration-count: 1`) inside `.cdk-overlay-container` so Angular CDK overlays fire `animationend`/`transitionend` and unmount properly.
+   - Explicitly disables known infinite keyframes: `chat-loading-animation`, `.nl-bg-layer`, `.nl-fg-layer`, `.nl-blob`, `.gradient-strip`, `.lm-glow`, `.diwali-stage-overlay`, `.gem-shimmer-active::before`, `.turn-navigation-skeleton-shimmer`, `generated-image`/`generated-video` loaders, `mat-progress-spinner`/`.mat-mdc-progress-spinner`/`.mdc-circular-progress`, and active send-button states.
+   - Overrides inline CSS duration variables on `.markdown`, `.markdown-main-panel`, `side-navigation-content`, and `.sidenav-with-history-container` to `0ms`.
+
+2. **Decorative Clutter Removal (`CSS_RULES` section 2)**
+   - Hides (`display: none`, `visibility: hidden`, `pointer-events: none`) background/gradient overlays, `.mat-ripple` elements, linear progress bars, and `hallucination-disclaimer`.
+   - Hides spinning progress `<svg>` elements and renders a static `⋯` indicator via `::after`.
+
+3. **Blur, Frosted Glass & Shadow Removal (`CSS_RULES` section 3)**
+   - Replaces `.blur-bg`, `.glass-theme`, and `.glass-menu` backdrop filters with solid surfaces and subtle `1px` borders, without stripping KaTeX dark-mode math inversion.
+   - Removes `box-shadow` from `input-area-v2`, `.input-box-shadow`, `button.back-to-bottom-fab`, `bard-sidenav`, and `.sidenav-with-history-container`.
+
+4. **DOM Virtualization & Layout Stability (`CSS_RULES` section 4)**
+   - Enables `content-visibility: auto`, `contain-intrinsic-size: auto 600px`, and `contain: layout style` on `infinite-scroller.chat-history > .conversation-container:not(.mcp-pseudo-fullscreen-active-turn)`.
+   - Enables `contain: layout style` on `code-block`, `.code-block`, `pre`, `bard-sidenav`, and `input-container`, plus `content-visibility: auto` (`contain-intrinsic-size: auto 44px`) on `bard-sidenav` list items.
+   - Raises `chat-window:not(.center-input-layout) input-container` (`padding-bottom: 48px`) with a solid surface backdrop and adds `padding-bottom: 52px` to `infinite-scroller.chat-history`.
+   - Stabilizes `bard-sidenav-container`, `bard-sidenav-content`, `.side-nav-menu-button`, and `.sidenav-header-buttons`.
+
+5. **Runtime JavaScript Guards**
+   - `injectStyle()`: Appends `<style id="plain-gemini-perf-style">` using `textContent` (CSP & Trusted Types compliant), disables legacy `#gemini-extreme-smooth-v2-7` if found, and re-checks on `DOMContentLoaded`.
+   - `installWebAnimationsGuard()`: Patches `Element.prototype.animate` (`__pgPatched`) to clamp numeric or object `duration`, `delay`, and `endDelay` options to `0`.
+   - `installTelemetryGuard()`: Wraps `navigator.sendBeacon` (returning `true`) and `window.fetch` (resolving `Response(null, { status: 204 })`) whenever the URL includes `play.google.com/log`.
+   - `installLifecycleGuards()`: Toggles `html.pg-resizing` (`150ms` debounce on `resize`) and `html.pg-tab-hidden` (via `visibilitychange`) to force `animation-play-state: paused` and `transition: none`.
+
+6. **DevTools Diagnostic Helper**
+   - `window.__plainGeminiStats()` returns `{ version, uptimeSec, totalNodes, conversationTurns, offscreenVirtualizedTurns, runningAnimations, blockedTelemetryRequests, usedJSHeapMB }`.
+
+## Architecture
+
+| File | Role |
+| :--- | :--- |
+| `plain-gemini.user.js` | Self-contained IIFE userscript injected at `document-start` |
+| `README.md` | English project documentation with installation and diagnostic guide |
+| `LICENSE` | Apache License 2.0 |
+| `llms.txt` | Compact LLM project summary |
+| `llms-full.txt` | Detailed LLM technical reference |
+
+## Installation
+
+1. Install Tampermonkey or Violentmonkey (enable Developer mode / "Allow User Scripts" on Chromium browsers).
+2. Install from `https://raw.githubusercontent.com/YFHD-osu/plain-gemini/main/plain-gemini.user.js` or paste `plain-gemini.user.js` into a new script.
+3. Reload `https://gemini.google.com/` and verify `window.__plainGeminiStats().runningAnimations === 0`.
+
+## Roadmap
+
+- Done: Idle CSS/WAAPI elimination, CDK overlay preservation, blur/clutter removal, offscreen `content-visibility` virtualization, `play.google.com/log` telemetry interception, `window.__plainGeminiStats()` audit helper.
+- Planned: Selector maintenance for future Gemini UI updates and optional user toggles for layout preferences.

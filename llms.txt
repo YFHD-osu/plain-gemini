@@ -1,0 +1,15 @@
+# Plain Gemini
+
+> Userscript (`v3.1.0`) that eliminates idle GPU/CPU animations, heavy blurs, WAAPI sidebar reflows, and telemetry requests on `https://gemini.google.com/*`.
+
+## About
+
+Plain Gemini runs at `document-start` with `@grant none` and zero external dependencies. It injects a Trusted-Types-safe stylesheet via `textContent`, clamps `Element.prototype.animate` timings to `0ms`, virtualizes offscreen conversation turns and sidenav items with `content-visibility: auto`, short-circuits `play.google.com/log` telemetry beacons/fetches, and exposes `window.__plainGeminiStats()` for DevTools auditing.
+
+- Author: [YFHD-osu](https://github.com/YFHD-osu)
+- Repository: https://github.com/YFHD-osu/plain-gemini
+- License: Apache-2.0
+
+## Docs
+
+- [llms-full.txt](https://raw.githubusercontent.com/YFHD-osu/plain-gemini/main/llms-full.txt)
