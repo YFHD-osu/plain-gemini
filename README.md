@@ -2,7 +2,7 @@
 
 # ⚡ Plain Gemini
 
-![Version](https://img.shields.io/badge/Version-3.1.0-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)
+![Version](https://img.shields.io/badge/Version-1.0.0-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)
 ![Userscript](https://img.shields.io/badge/Userscript-Tampermonkey%20%7C%20Violentmonkey-00485B?style=for-the-badge&logo=tampermonkey&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla%20ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![License](https://img.shields.io/badge/License-Apache--2.0-blue?style=for-the-badge)
