@@ -1,0 +1,49 @@
+/* ------------------------------------------------------------------
+ * [2] 隱藏無用裝飾與高耗電背景層（不影響任何功能操作）
+ * ------------------------------------------------------------------ */
+chat-loading-animation,
+.nl-bg-layer,
+.nl-fg-layer,
+.nl-blob,
+.gradient-strip,
+.lm-glow,
+.diwali-stage-overlay,
+.top-gradient,
+.bottom-gradient,
+.top-gradient-container,
+.bottom-gradient-container,
+.input-gradient-overlay::before,
+.input-gradient-overlay::after,
+mat-progress-bar,
+.mat-mdc-progress-bar,
+.mdc-linear-progress,
+.mat-mdc-button-ripple,
+.mat-mdc-button-persistent-ripple,
+.mat-ripple-element,
+hallucination-disclaimer,
+.hallucination-disclaimer {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* 靜態輕量載入指示取代轉圈 SVG（零無限 keyframes，不喚醒合成器） */
+mat-progress-spinner svg,
+.mat-mdc-progress-spinner svg,
+mat-spinner svg,
+.mdc-circular-progress svg {
+  display: none !important;
+}
+
+mat-progress-spinner::after,
+.mat-mdc-progress-spinner::after,
+mat-spinner::after,
+.mdc-circular-progress::after {
+  content: "⋯" !important;
+  display: inline-block !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #8ab4f8 !important;
+  line-height: 1 !important;
+  letter-spacing: 2px !important;
+}

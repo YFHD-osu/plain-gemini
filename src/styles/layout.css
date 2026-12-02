@@ -1,0 +1,71 @@
+/* ------------------------------------------------------------------
+ * [4] 長對話與側邊欄 DOM 虛擬化 / Containment
+ * 使用 contain-intrinsic-size: auto <est> 記住已量測高度，避免捲動 CLS 跳動，
+ * 並排除全螢幕 Canvas/MCP 模式避免裁切。
+ * ------------------------------------------------------------------ */
+infinite-scroller.chat-history > .conversation-container:not(.mcp-pseudo-fullscreen-active-turn) {
+  content-visibility: auto !important;
+  contain-intrinsic-size: auto 600px !important;
+  contain: layout style !important;
+}
+
+code-block,
+.code-block,
+pre {
+  contain: layout style !important;
+}
+
+bard-sidenav gem-nav-list-item,
+bard-sidenav .conversation-items-container {
+  content-visibility: auto !important;
+  contain-intrinsic-size: auto 44px !important;
+  contain: layout style !important;
+}
+
+bard-sidenav,
+input-container {
+  contain: layout style !important;
+}
+
+/* 抬高一般對話中的「問問 Gemini」輸入框，並加上純色底遮擋下方捲動文字 */
+chat-window:not(.center-input-layout) input-container {
+  padding-bottom: 48px !important;
+  background: var(
+    --bard-color-synthetic--chat-window-surface,
+    var(--lumi-sys-color--surface, #0f0f0f)
+  ) !important;
+}
+
+chat-window:not(.center-input-layout) infinite-scroller.chat-history {
+  padding-bottom: 52px !important;
+}
+
+/* 保持側欄與頂部控制鈕佈局穩定 */
+bard-sidenav-container {
+  display: flex !important;
+  position: relative !important;
+}
+
+bard-sidenav-content,
+mat-sidenav-content,
+.chat-history-container {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.side-nav-menu-button {
+  z-index: 20 !important;
+}
+
+.sidenav-header-buttons,
+.sidenav-header-buttons-desktop {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: flex !important;
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  z-index: 15 !important;
+}

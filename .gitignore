@@ -1,1 +1,4 @@
 .codeindex.json
+node_modules/
+dist/
+*.local

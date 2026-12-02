@@ -1,0 +1,12 @@
+/* ------------------------------------------------------------------
+ * [5] 視窗縮放中與背景分頁保護
+ * ------------------------------------------------------------------ */
+html.pg-resizing *,
+html.pg-resizing *::before,
+html.pg-resizing *::after,
+html.pg-tab-hidden *,
+html.pg-tab-hidden *::before,
+html.pg-tab-hidden *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}

@@ -55,22 +55,41 @@ Install **Tampermonkey** or **Violentmonkey** for your browser:
 > [!IMPORTANT]
 > On modern Chromium-based browsers (`chrome://extensions/` or `edge://extensions/`), you must enable **Developer mode** (top-right toggle) or enable **Allow User Scripts** in your userscript extension's **Details** page, otherwise scripts cannot inject into `gemini.google.com`.
 
-### 2. Install `plain-gemini.user.js`
+### 2. Install `plain-gemini.user.js` (Tampermonkey / Violentmonkey)
 
-Click the Raw script link below to open the one-click install prompt in your userscript manager:
+Click the button or direct link below to open the one-click install prompt in Tampermonkey / Violentmonkey (automatically receives future updates from GitHub Releases):
 
-👉 **[Install Plain Gemini (`plain-gemini.user.js`)](https://raw.githubusercontent.com/YFHD-osu/plain-gemini/main/plain-gemini.user.js)**
+[![Install with Tampermonkey](https://img.shields.io/badge/Install%20with-Tampermonkey-00485B?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://github.com/YFHD-osu/plain-gemini/releases/latest/download/plain-gemini.user.js)
+
+👉 **[One-Click Install Plain Gemini (`plain-gemini.user.js`)](https://github.com/YFHD-osu/plain-gemini/releases/latest/download/plain-gemini.user.js)** · [All Releases](https://github.com/YFHD-osu/plain-gemini/releases)
 
 <details>
 <summary>Alternative: Manual copy-and-paste installation</summary>
 
-1. Open [plain-gemini.user.js](./plain-gemini.user.js) and copy the entire file.
+1. Download `plain-gemini.user.js` from the [latest GitHub Release](https://github.com/YFHD-osu/plain-gemini/releases/latest) (or run `pnpm build` locally to generate `dist/plain-gemini.user.js`) and copy the entire file.
 2. Click the Tampermonkey / Violentmonkey toolbar icon and choose **Create a new script...**
 3. Replace the default template with the copied code and save (`Ctrl+S` / `Cmd+S`).
 4. Reload `https://gemini.google.com/`.
 5. If you previously installed an older script (such as `gemini-power-saver.user.js` or `gemini-extreme-smooth-v2-7`), disable or remove it to avoid duplicate guards.
 
 </details>
+
+### 3. Local Development & Release (`vite-plugin-monkey`)
+
+```bash
+pnpm install
+pnpm dev      # Start Vite dev server with hot-reload userscript stub
+pnpm build    # Type-check and build dist/plain-gemini.user.js
+```
+
+To publish a new version via GitHub Actions:
+
+```bash
+pnpm version patch --no-git-tag-version   # Bump package.json version (patch / minor / major)
+git commit -am "release: v1.0.1"
+git tag v1.0.1
+git push && git push --tags
+```
 
 ---
 
@@ -110,8 +129,9 @@ window.__plainGeminiStats()
 
 | Layer | Technology / API | Purpose |
 | :--- | :--- | :--- |
-| **Runtime** | Vanilla JavaScript (`ES6+`, `document-start`, `@grant none`) | Zero-dependency userscript execution before first paint |
-| **Styling** | CSS3 (`content-visibility`, `contain`, `contain-intrinsic-size`) | Removes blurs/keyframes and virtualizes offscreen DOM |
+| **Build** | Vite + `vite-plugin-monkey` + TypeScript | Modular development and single-file userscript bundling |
+| **Runtime** | Vanilla JS bundle (`document-start`, `@grant none`) | Zero-dependency userscript execution before first paint |
+| **Styling** | Modular CSS (`?inline`, `content-visibility`, `contain`) | Removes blurs/keyframes and virtualizes offscreen DOM |
 | **Animation Guard** | Web Animations API (`Element.prototype.animate`) | Collapses `@angular/animations` durations to `0ms` |
 | **Network Guard** | `navigator.sendBeacon` & `window.fetch` wrappers | Drops `play.google.com/log` telemetry requests locally |
 | **Lifecycle Guard** | `resize` & `visibilitychange` passive listeners | Pauses residual animations while resizing or hidden |
@@ -121,11 +141,36 @@ window.__plainGeminiStats()
 
 ```text
 plain-gemini/
-├── plain-gemini.user.js   # Main userscript (v3.1.0) for gemini.google.com
-├── README.md              # Project documentation
-├── LICENSE                # Apache License 2.0
-├── llms.txt               # Compact LLM discovery card
-└── llms-full.txt          # Detailed technical reference for LLMs
+├── src/
+│   ├── main.ts                        # Userscript entry point
+│   ├── config/
+│   │   └── constants.ts               # Shared IDs, URL matchers, and constants
+│   ├── state/
+│   │   └── stats.ts                   # Runtime metrics store
+│   ├── styles/
+│   │   ├── index.ts                   # CSP-safe stylesheet injector (textContent)
+│   │   ├── animations.css             # Global animation/transition disable & CDK exception
+│   │   ├── clutter.css                # Decorative layer removal & static spinner glyph
+│   │   ├── visual-effects.css         # Blur, glass, gradient, and shadow removal
+│   │   ├── layout.css                 # DOM virtualization, raised input, sidenav layout
+│   │   └── lifecycle.css              # Resize & hidden-tab animation pause rules
+│   ├── guards/
+│   │   ├── index.ts                   # Barrel exports for runtime guards
+│   │   ├── web-animations.ts          # Element.prototype.animate 0ms clamping
+│   │   ├── telemetry.ts               # sendBeacon & fetch telemetry short-circuit
+│   │   └── lifecycle.ts               # resize & visibilitychange listeners
+│   └── diagnostics/
+│       └── stats-reporter.ts          # window.__plainGeminiStats() helper
+├── .github/
+│   └── workflows/
+│       └── release.yml                # Automated build & GitHub Release workflow
+├── vite.config.ts                     # Vite & vite-plugin-monkey configuration
+├── tsconfig.json                      # TypeScript configuration
+├── package.json                       # Scripts & devDependencies
+├── README.md                          # Project documentation
+├── LICENSE                            # Apache License 2.0
+├── llms.txt                           # Compact LLM discovery card
+└── llms-full.txt                      # Detailed technical reference for LLMs
 ```
 
 </details>

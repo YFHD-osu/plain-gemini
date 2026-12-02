@@ -1,0 +1,17 @@
+{
+  "name": "plain-gemini",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Optimizes Gemini Web performance by disabling idle GPU/CPU and sidebar WAAPI animations, stripping glow/blur/ripple effects, raising the input box, improving button responsiveness and DOM virtualization, and blocking telemetry.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0",
+    "vite": "^6.2.0",
+    "vite-plugin-monkey": "^7.1.0"
+  }
+}

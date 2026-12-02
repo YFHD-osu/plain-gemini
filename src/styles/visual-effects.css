@@ -1,0 +1,35 @@
+/* ------------------------------------------------------------------
+ * [3] 移除高耗能模糊濾鏡、毛玻璃與多層陰影（保留 KaTeX 數學公式反色）
+ * ------------------------------------------------------------------ */
+.blur-bg,
+.blur-bg.visible-primary-message {
+  filter: none !important;
+  background: var(--lumi-sys-color--surface, #131314) !important;
+}
+
+.glass-theme,
+.glass-menu,
+.glass-menu .submenu-container > gem-menu,
+.glass-menu.cdk-overlay-pane > :not(.submenu-scrim),
+.glass-menu.mat-mdc-menu-panel {
+  background-color: var(--gem-sys-color--surface-container, #1e1f20) !important;
+  border: 1px solid rgba(128, 134, 139, 0.25) !important;
+}
+
+.input-gradient-overlay,
+.input-gradient {
+  background: none !important;
+  background-image: none !important;
+}
+
+input-area-v2,
+.input-box-shadow,
+button.back-to-bottom-fab,
+bard-sidenav,
+.sidenav-with-history-container {
+  box-shadow: none !important;
+}
+
+input-area-v2 {
+  border: 1px solid rgba(128, 134, 139, 0.28) !important;
+}
