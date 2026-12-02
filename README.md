@@ -82,13 +82,11 @@ pnpm dev      # Start Vite dev server with hot-reload userscript stub
 pnpm build    # Type-check and build dist/plain-gemini.user.js
 ```
 
-To publish a new version via GitHub Actions:
+To publish a new version via GitHub Actions (the tag automatically overrides `@version` in the built userscript):
 
 ```bash
-pnpm version patch --no-git-tag-version   # Bump package.json version (patch / minor / major)
-git commit -am "release: v1.0.1"
 git tag v1.0.1
-git push && git push --tags
+git push --tags
 ```
 
 ---
