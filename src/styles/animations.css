@@ -34,12 +34,23 @@
   transition-delay: 0s !important;
 }
 
-/* 修復依賴單次 fade-in keyframes (forwards) 才顯示的元件（如臨時對話標題卡片） */
+/* 修復依賴單次 fade-in / swipe-in keyframes (forwards) 才完整顯示的元件
+ * （如臨時對話標題卡片、思考/載入狀態列 .animated-content 的水平漸層遮罩） */
 .lm-fade-in-up-animation,
 .temporary-chat-card {
   opacity: 1 !important;
   pointer-events: auto !important;
   transform: none !important;
+}
+
+.animated-content,
+.thinking-container .animated-content,
+.gpi-static-text-loader-container .animated-content,
+.show-text-animation .animated-content {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  -webkit-mask-position: 0 0 !important;
+  mask-position: 0 0 !important;
 }
 
 /* 徹底停用已知無限循環 GPU/Main-Thread 動畫（避免 70+ FPS 閒置空轉） */

@@ -1,7 +1,7 @@
 {
   "name": "plain-gemini",
   "private": true,
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Optimizes Gemini Web performance by disabling idle GPU/CPU, Lottie thinking-dots SVG, and sidebar WAAPI animations, stripping glow/blur/ripple effects, raising the input box, improving button responsiveness and DOM virtualization, and blocking telemetry.",
   "type": "module",
   "scripts": {
