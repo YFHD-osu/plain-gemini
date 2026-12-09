@@ -1,0 +1,90 @@
+/* ------------------------------------------------------------------
+ * [1] 全域徹底停用 CSS 動畫與過渡（避免 0.001ms 觸發 Zone.js 雙重變更偵測）
+ * 僅對 .cdk-overlay-container 內部的彈出選單/對話框，以及 Angular Material
+ * 側欄 (.mat-drawer / .mat-drawer-backdrop) 保留 0.001ms 過渡，確保
+ * Angular CDK / MatDrawer 能觸發 animationend/transitionend 完成開關狀態切換
+ * （避免行動版側欄卡在 mat-drawer-animating 導致 pointer-events: none）。
+ * ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+  will-change: auto !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  mix-blend-mode: normal !important;
+}
+
+.cdk-overlay-container *,
+.cdk-overlay-container *::before,
+.cdk-overlay-container *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0s !important;
+}
+
+.mat-drawer,
+.mat-drawer-backdrop {
+  transition-property: transform, visibility, opacity, background-color !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0s !important;
+}
+
+/* 修復依賴單次 fade-in keyframes (forwards) 才顯示的元件（如臨時對話標題卡片） */
+.lm-fade-in-up-animation,
+.temporary-chat-card {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: none !important;
+}
+
+/* 徹底停用已知無限循環 GPU/Main-Thread 動畫（避免 70+ FPS 閒置空轉） */
+chat-loading-animation,
+chat-loading-animation *,
+.nl-bg-layer,
+.nl-fg-layer,
+.nl-blob,
+.gradient-strip,
+.lm-glow,
+.lm-glow::before,
+.lm-glow::after,
+.diwali-stage-overlay,
+.gem-shimmer-active::before,
+.turn-navigation-skeleton-shimmer,
+generated-image .loader.animate::before,
+generated-video .loader.animate::before,
+.generated-images-container.loader-grid.animate::before,
+.image-gallery.loader-grid.animate::before,
+mat-progress-spinner,
+mat-progress-spinner *,
+.mat-mdc-progress-spinner,
+.mat-mdc-progress-spinner *,
+.mdc-circular-progress,
+.mdc-circular-progress *,
+gem-icon-button.send-button.transcription-waiting,
+gem-icon-button.send-button.processing-files {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* 覆寫 Gemini 串流文字與側邊欄內聯 CSS 動畫時間變數 */
+.markdown,
+.markdown-main-panel {
+  --animation-duration: 0ms !important;
+}
+
+side-navigation-content,
+.sidenav-with-history-container {
+  --side-nav-transition-duration: 0ms !important;
+  --side-nav-open-item-opacity-duration: 0ms !important;
+  --side-nav-open-item-opacity-delay: 0ms !important;
+  --side-nav-close-item-opacity-duration: 0ms !important;
+  --position-duration: 0ms !important;
+  --position-delay: 0ms !important;
+  --opacity-duration: 0ms !important;
+  --opacity-delay: 0ms !important;
+}
